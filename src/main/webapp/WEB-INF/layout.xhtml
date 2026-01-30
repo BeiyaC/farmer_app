@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title><ui:insert name="title">Farmer App</ui:insert></title>
+    <style>
+        /* <![CDATA[ */
+        /* --- GLOBAL STYLES (Copied from your previous files) --- */
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0; padding: 0;
+            background-color: #f4f7f6;
+            min-height: 100vh;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: #1b5e20; /* Dark Green */
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .brand { font-size: 1.5rem; font-weight: bold; }
+        .brand a { color: white; text-decoration: none; }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .nav-btn:hover { background: rgba(255,255,255,0.2); }
+        .nav-btn-primary { background: #f9a825; border-color: #f9a825; color: #1b5e20; font-weight: bold; }
+        .nav-btn-primary:hover { background: #fbc02d; }
+
+        /* Place for page specific styles */
+        /* ]]> */
+    </style>
+    <ui:insert name="styles"/> </h:head>
+<h:body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <h:link value="🌾 Farmer Mgmt" outcome="index.xhtml" />
+        </div>
+
+        <h:form style="margin:0;">
+            <h:panelGroup rendered="#{authBean.loggedIn}">
+                <span style="margin-right: 15px; font-size: 0.9rem;">Welcome Back!</span>
+                <h:commandButton value="Sign Out" action="#{authBean.logout}" styleClass="nav-btn" />
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{not authBean.loggedIn}">
+                <h:link value="Log In" outcome="login.xhtml" styleClass="nav-btn" />
+                <h:link value="Sign Up" outcome="login.xhtml" styleClass="nav-btn nav-btn-primary" />
+            </h:panelGroup>
+        </h:form>
+    </nav>
+
+    <ui:insert name="content">
+        Default Content
+    </ui:insert>
+
+</h:body>
+</html>

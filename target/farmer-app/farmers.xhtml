@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/layout.xhtml">
+
+    <ui:define name="title">Farmer Dashboard</ui:define>
+
+    <ui:define name="styles">
+        <style>
+            /* <![CDATA[ */
+            /* --- DASHBOARD GRID LAYOUT --- */
+            .dashboard-grid {
+                display: grid;
+                grid-template-columns: 350px 1fr; /* Fixed sidebar, Fluid table */
+                gap: 2rem;
+                max-width: 1400px;
+                margin: 2rem auto;
+                padding: 0 2rem;
+            }
+
+            /* --- CARDS (Glassmorphism) --- */
+            .card {
+                background: rgba(255, 255, 255, 0.92); /* Semi-transparent white */
+                border-radius: 12px;
+                padding: 2rem;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255,255,255,0.3);
+                animation: slideIn 0.5s ease-out;
+            }
+
+            .card h2 {
+                margin-top: 0;
+                color: #2e7d32; /* Primary Green */
+                border-bottom: 2px solid #e0e0e0;
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+                font-size: 1.25rem;
+            }
+
+            /* --- FORM ELEMENTS --- */
+            .form-group { margin-bottom: 1.2rem; }
+
+            label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 600;
+                color: #555;
+                font-size: 0.9rem;
+            }
+
+            .form-input {
+                width: 100%;
+                padding: 12px;
+                border: 2px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 1rem;
+                box-sizing: border-box;
+                transition: border-color 0.3s;
+                background-color: #f9f9f9;
+            }
+
+            .form-input:focus {
+                outline: none;
+                border-color: #2e7d32;
+                background-color: white;
+            }
+
+            /* --- BUTTONS --- */
+            .btn-add {
+                width: 100%;
+                background-color: #2e7d32;
+                color: white;
+                padding: 12px;
+                border: none;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-weight: bold;
+                cursor: pointer;
+                transition: transform 0.2s, background-color 0.2s;
+                box-shadow: 0 4px 6px rgba(46, 125, 50, 0.3);
+            }
+
+            .btn-add:hover {
+                background-color: #1b5e20;
+                transform: translateY(-2px);
+            }
+
+            .btn-delete {
+                background-color: white;
+                color: #c62828;
+                border: 1px solid #c62828;
+                padding: 6px 12px;
+                border-radius: 20px;
+                cursor: pointer;
+                font-size: 0.85rem;
+                font-weight: 600;
+                transition: all 0.2s;
+            }
+
+            .btn-delete:hover {
+                background-color: #c62828;
+                color: white;
+            }
+
+            /* --- TABLE --- */
+            table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+
+            th {
+                background-color: #2e7d32;
+                color: white;
+                padding: 15px;
+                text-align: left;
+                font-weight: 600;
+            }
+            th:first-child { border-top-left-radius: 8px; }
+            th:last-child { border-top-right-radius: 8px; }
+
+            td {
+                padding: 15px;
+                border-bottom: 1px solid #eee;
+                color: #444;
+            }
+            tr:last-child td { border-bottom: none; }
+            tr:hover td { background-color: rgba(46, 125, 50, 0.05); }
+
+            /* --- MESSAGES & STATES --- */
+            .empty-state {
+                text-align: center;
+                padding: 3rem;
+                color: #777;
+            }
+            .empty-icon {
+                font-size: 3rem;
+                display: block;
+                margin-bottom: 1rem;
+                opacity: 0.5;
+            }
+
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            /* Mobile Stack */
+            @media (max-width: 900px) {
+                .dashboard-grid { grid-template-columns: 1fr; margin: 1rem; padding: 0; }
+            }
+            /* ]]> */
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+
+        <div class="dashboard-grid">
+
+            <div class="card">
+                <h2>New Farmer</h2>
+
+                <h:messages globalOnly="true" style="color:red; list-style:none; margin-bottom:15px;" />
+
+                <h:form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <h:inputText id="name"
+                                     value="#{farmerBean.farmer.name}"
+                                     required="true"
+                                     requiredMessage="Name is required"
+                                     styleClass="form-input"
+                                     f:passThrough="placeholder=John Doe" />
+                        <h:message for="name" style="color:red; font-size:0.8rem; margin-top:5px; display:block;" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Farm Location</label>
+                        <h:selectOneMenu id="location"
+                                         value="#{farmerBean.farmer.location}"
+                                         required="true"
+                                         requiredMessage="Location is required"
+                                         styleClass="form-input">
+
+                            <f:selectItem itemLabel="-- Select City --" itemValue="" noSelectionOption="true"/>
+                            <f:selectItems value="#{farmerBean.locations}" var="loc" itemValue="#{loc}" itemLabel="#{loc}" />
+
+                        </h:selectOneMenu>
+                        <h:message for="location" style="color:red; font-size:0.8rem; margin-top:5px; display:block;" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phoneNumber">Contact Phone</label>
+                        <h:inputText id="phoneNumber"
+                                     value="#{farmerBean.farmer.phoneNumber}"
+                                     required="true"
+                                     requiredMessage="Phone is required"
+                                     styleClass="form-input"
+                                     f:passThrough="placeholder=(555) 123-4567" />
+                        <h:message for="phoneNumber" style="color:red; font-size:0.8rem; margin-top:5px; display:block;" />
+                    </div>
+
+                    <h:commandButton value="Add to Registry"
+                                     action="#{farmerBean.addFarmer}"
+                                     styleClass="btn-add" />
+                </h:form>
+            </div>
+
+            <div class="card">
+                <h2>Registered Farmers</h2>
+
+                <h:form id="farmerListForm">
+
+                    <h:panelGroup rendered="#{not empty farmerBean.farmers}">
+                        <table border="0" cellpadding="0" cellspacing="0">
+                            <thead>
+                            <tr>
+                                <th style="width: 50px;">ID</th>
+                                <th>Name</th>
+                                <th>Location</th>
+                                <th>Phone</th>
+                                <th style="width: 80px; text-align: center;">Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <ui:repeat value="#{farmerBean.farmers}" var="farmer">
+                                <tr>
+                                    <td><strong>##{farmer.id}</strong></td>
+                                    <td>#{farmer.name}</td>
+                                    <td>📍 #{farmer.location}</td>
+                                    <td>📞 #{farmer.phoneNumber}</td>
+                                    <td style="text-align: center;">
+                                        <h:commandButton value="Delete"
+                                                         action="#{farmerBean.deleteFarmer(farmer.id)}"
+                                                         styleClass="btn-delete"
+                                                         onclick="return confirm('Remove #{farmer.name} from registry?');" />
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+                            </tbody>
+                        </table>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{empty farmerBean.farmers}" styleClass="empty-state" layout="block">
+                        <span class="empty-icon">🍃</span>
+                        <h3>No farmers found</h3>
+                        <p>The registry is currently empty. Use the form on the left to add your first farmer.</p>
+                    </h:panelGroup>
+
+                </h:form>
+            </div>
+        </div>
+
+    </ui:define>
+
+</ui:composition>
+</html>

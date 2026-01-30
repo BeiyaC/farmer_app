@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition template="/WEB-INF/layout.xhtml">
+    <ui:define name="title">Home - Farmer Mgmt</ui:define>
+
+    <ui:define name="styles">
+        <style>
+            /* <![CDATA[ */
+            .choice-container {
+                display: flex;
+                gap: 2rem;
+                justify-content: center;
+                margin-top: 3rem;
+                flex-wrap: wrap;
+            }
+
+            .choice-card {
+                background: rgba(255, 255, 255, 0.9);
+                padding: 2.5rem;
+                border-radius: 16px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+                width: 260px;
+                text-align: center;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                text-decoration: none; /* Remove underline from links */
+                color: #333;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                backdrop-filter: blur(5px);
+            }
+
+            .choice-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+                border-color: #2e7d32; /* Highlight border on hover */
+            }
+
+            .icon {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+                display: block;
+            }
+
+            .card-title {
+                margin: 0;
+                font-size: 1.3rem;
+                font-weight: bold;
+                color: #2e7d32;
+            }
+
+            .card-desc {
+                font-size: 0.95rem;
+                color: #666;
+                margin: 10px 0 20px 0;
+                line-height: 1.5;
+            }
+
+            .badge {
+                padding: 6px 12px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .badge-modern { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+            .badge-classic { background: #e3f2fd; color: #1565c0; border: 1px solid #bbdefb; }
+            /* ]]> */
+        </style>
+    </ui:define>
+
+    <ui:define name="content">
+        <div style="text-align: center; padding: 50px 20px;">
+            <h1 style="color: #1b5e20; font-size: 3.5rem; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                🌾 Welcome to the Farm
+            </h1>
+            <p style="font-size: 1.25rem; color: #444; max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                Choose your preferred technology stack to manage the agriculture registry.
+            </p>
+
+            <div class="choice-container">
+
+                <h:link outcome="farmers.xhtml" styleClass="choice-card">
+                    <span class="icon">🚀</span>
+                    <h3 class="card-title">JSF Dashboard</h3>
+                    <p class="card-desc">Modern, component-based interface using Facelets and Managed Beans.</p>
+                    <span class="badge badge-modern">Recommended</span>
+                </h:link>
+
+                <a href="farmers" class="choice-card">
+                    <span class="icon">⚙️</span>
+                    <h3 class="card-title" style="color: #1565c0;">Servlet List</h3>
+                    <p class="card-desc">Traditional Request-Response model using Servlets and JSP rendering.</p>
+                    <span class="badge badge-classic">Classic</span>
+                </a>
+
+            </div>
+        </div>
+    </ui:define>
+
+</ui:composition>
+</html>
